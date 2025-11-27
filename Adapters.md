@@ -117,7 +117,7 @@ async def chat(request: Request):
     return adapter.transform_response(core_response)
 ```
 
-### 3. Zu docker-compose.yml hinzufügen
+### 3. Add to docker-compose.yml
 
 ```yaml
 meinechatui-adapter:
