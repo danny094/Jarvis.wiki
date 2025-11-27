@@ -1,4 +1,4 @@
-Here I explain the installation process using the unmodified base version.
+1. Here I explain the installation process using the unmodified base version.
 ***
 > Install Ollama in its own container
 
@@ -36,7 +36,7 @@ networks:
 ```
 
 ***
-Important:
+2. Important:
 big-bear-lobe-chat_default It's already pre-configured everywhere; if the network does NOT exist, it creates it.
 
 ```docker network create big-bear-lobe-chat_default```
@@ -47,7 +47,8 @@ big-bear-lobe-chat_default It's already pre-configured everywhere; if the networ
 
 If you want to leave it as is, simply save the docker compose file to: **/DATA/AppData/ollama/docker-compose.yml**
 
-After installing Ollama, you go into the container >> `docker exec -it ollama bash` 
+3. After installing Ollama, you go into the container >> `docker exec -it ollama bash` 
+
 1. `ollama pull hellord/mxbai-embed-large-v1:f16`.  | EMBEDDING_MODEL
 2. `ollama pull qwen2.5:0.5b-instruct`.  | VALIDATOR_MODEL
 3. `ollama pull deepseek-r1:8b`.  | Thinking model
@@ -66,14 +67,14 @@ Because the Assistant proxy will later access Ollama not via localhost, but via 
 
 ***
 
-Check if ollama is on the network after the build | up.
+4. Check if ollama is on the network after the build | up.
 
 `docker network inspect  big-bear-lobe-chat_default | grep ollama`
 
 `docker network inspect  big-bear-lobe-chat_default | grep ollama
                 "Name": "ollama",`
 
-For more information: `docker network inspect  big-bear-lobe-chat_default`
+5. For more information: `docker network inspect  big-bear-lobe-chat_default`
 
        ```   "7c4952ec962cfb2c3d98c8c0a6aa72abcf9b8e813c309ffab062aa0100c76b80": {
                 "Name": "ollama",
