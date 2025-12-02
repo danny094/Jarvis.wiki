@@ -1,6 +1,6 @@
 1. Here I explain the installation process using the unmodified base version.
 ***
-> Install Ollama in its own container
+### Install Ollama in its own container
 
 My 1:1 ollama original Dockercompose:
 
@@ -36,7 +36,7 @@ networks:
 ```
 
 ***
-2. Important:
+### Important:
 big-bear-lobe-chat_default It's already pre-configured everywhere; if the network does NOT exist, it creates it.
 
 ```docker network create big-bear-lobe-chat_default```
@@ -67,7 +67,7 @@ Because the Assistant proxy will later access Ollama not via localhost, but via 
 
 ***
 
-4. Check if ollama is on the network after the build | up.
+### Check if ollama is on the network after the build | up.
 
 `docker network inspect  big-bear-lobe-chat_default | grep ollama`
 
