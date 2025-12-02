@@ -1,4 +1,4 @@
-**📡 MCP-Hub**
+### 📡 MCP-Hub**
 
 A central router for Model Context Protocol (MCP) tools
 The MCP Hub consolidates multiple MCP servers into a single endpoint, manages priorities, health status, and tool routing—thus providing the foundation for complex multi-agent or multi-tool systems.
@@ -8,7 +8,7 @@ It acts as a central hub between LLM clients and any MCP services.
 
 ***
 
-***🚀 Features***
+### 🚀 Features
 
 🔹 1.  Central MCP Registry
 
@@ -25,7 +25,7 @@ Activated servers can be dynamically switched on or off.
 
 ***
 
-***2. Automatic tool routing***
+### 2. Automatic tool routing
 
 The hub receives tool requests in the following format:
 ```{
@@ -47,7 +47,7 @@ Then the following happens automatically:
 If multiple servers offer a tool, priority is determined.
 ***
 
-***🔹 3. Health-Checks & Fallbacks***
+### 🔹 3. Health-Checks & Fallbacks
 
 The hub monitors every MCP server:
 
@@ -61,7 +61,7 @@ If a tool cannot be found, the hub can:
 * Optionally trigger default tools
 ***
 
-***🔹 4. Legacy-HTTP-Support***
+### 🔹 4. Legacy-HTTP-Support
 
 If an MCP server does not use streamable HTTP or an official MCP structure, the hub offers:
 * Fallback to JSON-RPC over HTTP
@@ -70,7 +70,7 @@ If an MCP server does not use streamable HTTP or an official MCP structure, the 
 This also makes older or unconventional MCP implementations compatible.
 ***
 
-***🔹 5. Saubere JSON-RPC-Schnittstelle***
+###🔹 5. Saubere JSON-RPC-Schnittstelle
 
 Der Hub kapselt alle Tools in standardisierte Endpoints:
 * ```POST /mcp/hub/call```
@@ -94,7 +94,7 @@ Output:
 ```
 ***
 
-***⚙️ configuration***
+### ⚙️ configuration
 
 The hub reads the registry:
 * `mcp_registry.json`
