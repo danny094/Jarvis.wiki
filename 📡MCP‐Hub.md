@@ -8,6 +8,48 @@ It acts as a central hub between LLM clients and any MCP services.
 
 ***
 
+### MCP Hub Architektur
+
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                      MCP Hub                            │
+│                                                         │
+│  ┌───────────────────────────────────────────────┐    │
+│  │  Auto-Discovery & Registration                │    │
+│  │  • Scan mcp_registry.py                       │    │
+│  │  │  Recognize Transport-Type (HTTP/SSE/STDIO) │    │
+│  │  • Register tools in the Knowledge Graph      │    │
+│  └────────────────┬──────────────────────────────┘    │
+│                   ▼                                     │
+│  ┌───────────────────────────────────────────────┐    │
+│  │  Transport Layer (Pluggable)                  │    │
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐     │    │
+│  │  │   HTTP   │ │   SSE    │ │  STDIO   │     │    │
+│  │  │ Transport│ │ Transport│ │ Transport│     │    │
+│  │  └──────────┘ └──────────┘ └──────────┘     │    │
+│  └────────────────┬──────────────────────────────┘    │
+│                   ▼                                     │
+│  ┌───────────────────────────────────────────────┐    │
+│  │  Tool Execution                               │    │
+│  │  • Format Request                             │    │
+│  │  • Call MCP Server                            │    │
+│  │  • Parse Response                             │    │
+│  │  • Error Handling                             │    │
+│  └───────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────────┐
+│              External MCP Servers                       │
+│  • sql-memory (STDIO)                                   │
+│  • Sequential Thinking (STDIO)                          │
+│  • Custom Tools (HTTP/SSE)                              │
+└─────────────────────────────────────────────────────────┘
+```
+
+***
+
 ### 🚀 Features
 
 🔹 1.  Central MCP Registry
