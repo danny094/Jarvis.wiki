@@ -35,8 +35,8 @@ If you want to use this network (recommended) Create a Docker network with this 
 
 ### Installation:
 
-1. git clone https://github.com/danny094/ai-proxybridge 
-2. cd /to/directory/assistant-proxy
+1. git clone https://github.com/danny094/Jarvis
+2. cd /Jarvis
 3. docker compose build 
 4. docker compose up -d
 
