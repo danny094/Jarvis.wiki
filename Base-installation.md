@@ -25,7 +25,7 @@ networks:
 ```
 If you want to use this network (recommended) Create a Docker network with this name:
 
-`Docker network creat big-bear-lobe-chat_default`
+`docker network create big-bear-lobe-chat_default`
 
 
 * If you want to add your own network, Add it to the `docker-compose` file.
